@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Handle -->
+  <rect x="13" y="23" width="6" height="8" rx="3" fill="#909090"/>
+  <!-- Frame -->
+  <ellipse cx="16" cy="13" rx="12" ry="13" fill="#888"/>
+  <!-- Glass -->
+  <ellipse cx="16" cy="13" rx="10" ry="11" fill="#b8d4e8"/>
+  <!-- Reflection highlight -->
+  <ellipse cx="11.5" cy="8.5" rx="3" ry="4" fill="white" opacity="0.35" transform="rotate(-15 11.5 8.5)"/>
+</svg>
