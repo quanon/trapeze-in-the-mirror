@@ -24,11 +24,14 @@
     }
 
     #video {
-      width: 100vw;
       height: 100vh;
-      transform: scaleX(-1);
       display: block;
       object-fit: cover;
+      transition: transform 0.2s ease;
+    }
+
+    #video.flipped {
+      transform: scaleX(-1);
     }
 
     #error {
@@ -43,10 +46,36 @@
       font-size: 0.9rem;
       color: #aaa;
     }
+
+    #flip-button {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      padding: 0.5rem 1rem;
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: background 0.2s;
+      user-select: none;
+    }
+
+    #flip-button:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    #flip-button:focus-visible {
+      outline: 2px solid rgba(255, 255, 255, 0.8);
+      outline-offset: 2px;
+    }
   </style>
 </head>
 <body>
   <video id="video" autoplay playsinline muted></video>
+  <button id="flip-button" aria-pressed="true">反転 ON</button>
   <div id="error">
     <strong>カメラにアクセスできませんでした</strong>
     <p id="error-message"></p>
@@ -69,6 +98,15 @@
     }
 
     launchCamera();
+
+    const flipBtn = document.getElementById('flip-button');
+    video.classList.add('flipped');
+
+    flipBtn.addEventListener('click', () => {
+      const flipped = video.classList.toggle('flipped');
+      flipBtn.textContent = flipped ? '反転 ON' : '反転 OFF';
+      flipBtn.setAttribute('aria-pressed', flipped);
+    });
   </script>
 </body>
 </html>
